@@ -1,0 +1,749 @@
+/* ── Workspace (two-column when panel open) ── */
+.ffeWorkspace {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.ffeWorkspacePanelOpen .ffeRoot {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Root ── */
+.ffeRoot {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  max-width: 780px;
+  margin: 40px auto;
+  padding: 0 16px 60px;
+  color: #1a1a2e;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Page header ── */
+.ffeHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.ffeTitle {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.ffeSummary {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.875rem;
+  color: #666;
+}
+
+.ffeSummarySep { color: #ccc; }
+
+.ffeSummaryItemOn  { color: #16a34a; font-weight: 600; }
+.ffeSummaryItemOff { color: #dc2626; font-weight: 600; }
+
+/* ── Toolbar ── */
+.ffeToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.ffeSearch {
+  flex: 1;
+  min-width: 180px;
+  padding: 7px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.15s;
+  background: #fff;
+}
+
+.ffeSearch:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.ffeFilterGroup {
+  display: flex;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ffeFilterBtn {
+  padding: 7px 14px;
+  font-size: 0.8125rem;
+  background: #fff;
+  border: none;
+  cursor: pointer;
+  color: #555;
+  transition: background 0.12s, color 0.12s;
+}
+
+.ffeFilterBtn + .ffeFilterBtn {
+  border-left: 1px solid #d1d5db;
+}
+
+.ffeFilterBtnActive {
+  background: #6366f1;
+  color: #fff;
+  font-weight: 600;
+}
+
+.ffeFilterBtn:hover:not(.ffeFilterBtnActive) {
+  background: #f3f4f6;
+}
+
+.ffeExpandGroup {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.ffeTextBtn {
+  background: none;
+  border: none;
+  font-size: 0.8125rem;
+  color: #6366f1;
+  cursor: pointer;
+  padding: 4px 2px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ffeTextBtn:hover { color: #4338ca; }
+
+/* ── Flag list ── */
+.ffeList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ffeEmpty {
+  text-align: center;
+  padding: 48px 0;
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+/* ── Flag card ── */
+.ffeCard {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  transition: box-shadow 0.15s;
+}
+
+.ffeCard:hover {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+}
+
+.ffeCardDisabled {
+  border-color: #e5e7eb;
+  background: #fafafa;
+  opacity: 0.8;
+}
+
+.ffeCardHeader {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  gap: 12px;
+}
+
+.ffeCardHeader:hover { background: #f9fafb; }
+
+.ffeCardHeaderLeft,
+.ffeCardHeaderRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ffeCardHeaderRight {
+  flex-shrink: 0;
+}
+
+.ffeFlagKey {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #111827;
+  letter-spacing: 0.01em;
+}
+
+.ffeStatusBadge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.06em;
+}
+
+.ffeStatusBadgeOn {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.ffeStatusBadgeOff {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.ffeRuleCount {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.ffeChevron {
+  font-size: 0.65rem;
+  color: #9ca3af;
+}
+
+.ffeSwitch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.ffeSwitchInput {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ffeSwitchTrack {
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  background: #d1d5db;
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+  transition: background 0.15s ease;
+}
+
+.ffeSwitchThumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transform: translateX(0);
+  transition: transform 0.15s ease;
+}
+
+.ffeSwitchInput:checked + .ffeSwitchTrack {
+  background: #22c55e;
+}
+
+.ffeSwitchInput:checked + .ffeSwitchTrack .ffeSwitchThumb {
+  transform: translateX(16px);
+}
+
+.ffeSwitchInput:focus-visible + .ffeSwitchTrack {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
+/* ── Card body / rules ── */
+.ffeCardBody {
+  padding: 0 18px 16px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.ffeRulesLabel {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #9ca3af;
+  font-weight: 600;
+  padding: 10px 0 8px;
+}
+
+.ffeRulesList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ── Rule row ── */
+.ffeRule {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+.ffeRuleConditional {
+  background: #f0f4ff;
+}
+
+.ffeRuleDefault {
+  background: #f9fafb;
+  border: 1px dashed #d1d5db;
+}
+
+.ffeRuleIndex {
+  font-size: 0.7rem;
+  color: #9ca3af;
+  min-width: 16px;
+  font-weight: 600;
+}
+
+.ffeRuleBadge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.ffeRuleBadgeIf {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.ffeRuleBadgeDefault {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.ffeRuleConditions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ffeCondition {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ffeConditionKey {
+  font-family: monospace;
+  font-weight: 600;
+  color: #1e40af;
+}
+
+.ffeConditionEq {
+  color: #6b7280;
+}
+
+.ffeConditionVal {
+  font-family: monospace;
+  color: #065f46;
+  background: #d1fae5;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.ffeConditionAnd {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ffeRuleArrow {
+  color: #9ca3af;
+  font-weight: 600;
+}
+
+.ffeRuleVariant {
+  font-family: monospace;
+  font-weight: 700;
+  color: #7c3aed;
+  background: #ede9fe;
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+
+/* ── Inline editing ── */
+
+/* Rules header row (label + add rule button) */
+.ffeRulesHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0 8px;
+}
+
+.ffeAddRuleBtn {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6366f1;
+  background: none;
+  border: 1px dashed #a5b4fc;
+  border-radius: 6px;
+  padding: 3px 10px;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.ffeAddRuleBtn:hover {
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+/* Hoverable rule — shows controls only on hover */
+.ffeRuleHoverable {
+  position: relative;
+}
+
+.ffeRuleControls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+  opacity: 0;
+  transition: opacity 0.12s;
+  flex-shrink: 0;
+}
+
+.ffeRuleHoverable:hover .ffeRuleControls {
+  opacity: 1;
+}
+
+/* Icon buttons */
+.ffeIconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+  line-height: 1;
+  color: #6b7280;
+  transition: background 0.1s, color 0.1s, border-color 0.1s;
+}
+
+.ffeIconBtn:hover:not(:disabled) {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+  color: #374151;
+}
+
+.ffeIconBtn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.ffeIconBtnDanger:hover:not(:disabled) {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #dc2626;
+}
+
+.ffeIconBtnSave:hover:not(:disabled) {
+  background: #dcfce7;
+  border-color: #86efac;
+  color: #16a34a;
+}
+
+.ffeIconBtnCancel:hover:not(:disabled) {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+  color: #374151;
+}
+
+/* Edit mode rule */
+.ffeRuleEditing {
+  align-items: flex-start;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.ffeEditConditions {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.ffeEditConditionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.ffeEditConditionRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Inline inputs */
+.ffeEditInput {
+  padding: 4px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  outline: none;
+  background: #fff;
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+.ffeEditInput:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.15);
+}
+
+.ffeEditInputSm {
+  width: 90px;
+}
+
+.ffeEditInputVariant {
+  width: 120px;
+  font-weight: 600;
+  color: #7c3aed;
+}
+
+/* Add condition button */
+.ffeAddConditionBtn {
+  font-size: 0.75rem;
+  color: #6366f1;
+  background: none;
+  border: 1px dashed #a5b4fc;
+  border-radius: 5px;
+  padding: 2px 8px;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background 0.1s;
+}
+
+.ffeAddConditionBtn:hover {
+  background: #eef2ff;
+}
+
+/* Save / cancel actions */
+.ffeEditActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+/* ── Matched rule highlight ── */
+.ffeRuleMatched {
+  outline: 2px solid #6366f1;
+  outline-offset: -2px;
+  background: #eef2ff !important;
+  position: relative;
+}
+
+.ffeRuleMatched::before {
+  content: '▶';
+  position: absolute;
+  left: -18px;
+  color: #6366f1;
+  font-size: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* ── Evaluate toggle button ── */
+.ffeEvalToggle {
+  margin-left: auto;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid #a5b4fc;
+  background: #fff;
+  color: #6366f1;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, box-shadow 0.12s;
+  white-space: nowrap;
+}
+
+.ffeEvalToggle:hover {
+  background: #eef2ff;
+}
+
+.ffeEvalToggleActive {
+  background: #6366f1;
+  color: #fff;
+  border-color: #6366f1;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.25);
+}
+
+/* ── Eval result badge in card header ── */
+.ffeEvalBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.8rem;
+  background: #eef2ff;
+  color: #4338ca;
+  border: 1px solid #c7d2fe;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.ffeEvalBadgeDisabled {
+  background: #f3f4f6;
+  color: #9ca3af;
+  border-color: #e5e7eb;
+}
+
+.ffeEvalBadgeRule {
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.ffeCardEvaluated {
+  border-color: #c7d2fe;
+}
+
+/* ── Evaluator side panel ── */
+.ffeEvalPanel {
+  width: 320px;
+  flex-shrink: 0;
+  margin-top: 40px;
+  margin-right: 24px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  position: sticky;
+  top: 24px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #1a1a2e;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+}
+
+.ffeEvalPanelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.ffeEvalPanelTitle {
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+.ffeEvalPanelHint {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin: 0 0 16px;
+  line-height: 1.5;
+}
+
+.ffeEvalContextRows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ffeEvalContextRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ffeEvalContextActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.ffeEvalDivider {
+  height: 1px;
+  background: #f3f4f6;
+  margin: 20px 0 14px;
+}
+
+.ffeEvalResultsLabel {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #9ca3af;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.ffeEvalResults {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ffeEvalResult {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f0f4ff;
+  border: 1px solid #e0e7ff;
+}
+
+.ffeEvalResultDisabled {
+  background: #f9fafb;
+  border-color: #e5e7eb;
+}
+
+.ffeEvalResultKey {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #374151;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.ffeEvalResultDetail {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ffeEvalResultNote {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.ffeEvalResultNoteWarn {
+  color: #d97706;
+}
+
